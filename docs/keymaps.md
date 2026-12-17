@@ -88,7 +88,7 @@
 | `[d`         | n   | Previous diagnostic (LSP buffer-local) |     | `]d`         | n   | Next diagnostic (LSP buffer-local)    |
 | `<leader>cd` | n   | Show diagnostic (LSP buffer-local)     |     | `<leader>ih` | n   | Toggle inlay hints globally           |
 | `<leader>wa` | n   | Add workspace folder                   |     | `<leader>wr` | n   | Remove workspace folder               |
-| `<leader>wl` | n   | List workspace folders                 |     | `<leader>cR` | n   | Rename file                           |
+| `<leader>wl` | n   | List workspace folders                 |     |              |     |                                       |
 | `<leader>ci` | n   | Incoming calls (vim.lsp)               |     | `<leader>co` | n   | Outgoing calls (vim.lsp)              |
 | `<leader>lc` | n   | Incoming calls picker                  |     | `<leader>lo` | n   | Outgoing calls picker                 |
 
