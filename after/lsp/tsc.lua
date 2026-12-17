@@ -26,6 +26,13 @@ local lang_settings = {
 }
 
 return {
+    on_init = function(client)
+        -- tsc handles folder renames but only advertises file globs, so mini.files skips them.
+        local rename = vim.tbl_get(client.server_capabilities, "workspace", "fileOperations", "willRename")
+        if rename then
+            table.insert(rename.filters, { scheme = "file", pattern = { glob = "**", matches = "folder" } })
+        end
+    end,
     settings = {
         ["js/ts"] = lang_settings,
     },

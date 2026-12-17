@@ -120,11 +120,11 @@ return {
             end,
         })
 
-        -- HACK: Notify LSPs that a file got renamed or moved.
+        -- HACK: Notify LSPs that a file got moved. mini.files already does this for renames.
         -- Borrowed this from snacks.nvim.
         vim.api.nvim_create_autocmd("User", {
             desc = "Notify LSPs that a file was renamed",
-            pattern = { "MiniFilesActionRename", "MiniFilesActionMove" },
+            pattern = "MiniFilesActionMove",
             callback = function(args)
                 local changes = {
                     files = {
