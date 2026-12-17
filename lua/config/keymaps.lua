@@ -140,8 +140,16 @@ vim.api.nvim_create_autocmd("CmdwinEnter", {
 -- Poweful <esc>.
 vim.keymap.set({ "i", "s", "n" }, "<esc>", function()
     vim.cmd("noh")
+    if vim.fn.mode() == "n" then
+        vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+    end
     return "<esc>"
-end, { desc = "Escape, clear hlsearch", expr = true })
+end, { desc = "Escape, clear hlsearch and multicursors", expr = true })
+
+-- Multicursor: <C-m> toggles a cursor here (Visual: one per line), Q disabled.
+-- <C-m> is only distinct from <CR> in terminals with extended keys (Ghostty, not plain tmux).
+vim.keymap.set({ "n", "x" }, "<C-m>", "Q", { desc = "Toggle multicursor" })
+vim.keymap.set({ "n", "x" }, "Q", "<Nop>")
 
 -- Make U opposite to u.
 vim.keymap.set("n", "U", "<C-r>", { desc = "Redo" })
