@@ -13,7 +13,7 @@ managers (npm / go / cargo) as fallback.
 
 | Tool          | Purpose                            | Install                    |
 | ------------- | ---------------------------------- | -------------------------- |
-| Neovim 0.12+  | Native LSP and diagnostic status   | `brew install neovim`      |
+| Neovim 0.13+  | Native LSP and diagnostic status   | `brew install neovim`      |
 | `tree-sitter` | Parser compilation for `:TSUpdate` | `brew install tree-sitter` |
 | `uv`          | Python projects and environments   | `brew install uv`          |
 
@@ -148,7 +148,7 @@ Verify afterwards with `:CheckTools` in Neovim.
 
 ## Notes
 
-- **Neovim 0.12+** — config uses native LSP and `vim.diagnostic.status()`.
+- **Neovim 0.13+** — config uses native LSP and `vim.diagnostic.status()`.
 - **nvim-lspconfig** supplies base server configs; `after/lsp/*.lua` are overrides
   merged with higher priority.
 - **Mason is not used** — everything is installed globally.

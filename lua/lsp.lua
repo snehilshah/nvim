@@ -115,17 +115,17 @@ local function on_attach(client, bufnr)
             vim.api.nvim_create_augroup("mariasolos/cursor_highlights", { clear = false })
         -- on_attach may run again for this buffer (dynamic capability registration),
         -- so drop this buffer's previous autocmds instead of stacking duplicates.
-        vim.api.nvim_clear_autocmds({ group = under_cursor_highlights_group, buffer = bufnr })
+        vim.api.nvim_clear_autocmds({ group = under_cursor_highlights_group, buf = bufnr })
         vim.api.nvim_create_autocmd({ "CursorHold", "InsertLeave" }, {
             group = under_cursor_highlights_group,
             desc = "Highlight references under the cursor",
-            buffer = bufnr,
+            buf = bufnr,
             callback = vim.lsp.buf.document_highlight,
         })
         vim.api.nvim_create_autocmd({ "CursorMoved", "InsertEnter", "BufLeave" }, {
             group = under_cursor_highlights_group,
             desc = "Clear highlight references",
-            buffer = bufnr,
+            buf = bufnr,
             callback = vim.lsp.buf.clear_references,
         })
     end
@@ -142,7 +142,7 @@ local function on_attach(client, bufnr)
             vim.api.nvim_create_augroup("mariasolos/toggle_inlay_hints", { clear = false })
         -- Same reasoning as the cursor-highlight group: clear this buffer's entries
         -- so a re-run of on_attach cannot stack duplicate autocmds.
-        vim.api.nvim_clear_autocmds({ group = inlay_hints_group, buffer = bufnr })
+        vim.api.nvim_clear_autocmds({ group = inlay_hints_group, buf = bufnr })
 
         if vim.lsp.inlay_hint.is_enabled() then
             local mode = vim.api.nvim_get_mode().mode
@@ -153,7 +153,7 @@ local function on_attach(client, bufnr)
         vim.api.nvim_create_autocmd("InsertEnter", {
             group = inlay_hints_group,
             desc = "Disable inlay hints",
-            buffer = bufnr,
+            buf = bufnr,
             callback = function()
                 if vim.lsp.inlay_hint.is_enabled() then
                     vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
@@ -164,7 +164,7 @@ local function on_attach(client, bufnr)
         vim.api.nvim_create_autocmd("InsertLeave", {
             group = inlay_hints_group,
             desc = "Enable inlay hints",
-            buffer = bufnr,
+            buf = bufnr,
             callback = function()
                 if vim.lsp.inlay_hint.is_enabled() then
                     vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })

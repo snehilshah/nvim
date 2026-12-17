@@ -182,5 +182,5 @@ vim.api.nvim_create_user_command("CheckTools", function()
     vim.bo[buf].bufhidden = "wipe"
     vim.cmd.split()
     vim.api.nvim_win_set_buf(0, buf)
-    vim.api.nvim_win_set_height(0, math.min(#lines + 1, 25))
+    vim.api.nvim_win_resize(0, -1, math.min(#lines + 1, 25), {})
 end, { desc = "Report configured development tools", nargs = 0 })

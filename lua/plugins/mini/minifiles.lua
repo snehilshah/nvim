@@ -129,8 +129,8 @@ return {
                 local changes = {
                     files = {
                         {
-                            oldUri = vim.uri_from_fname(args.data.from),
-                            newUri = vim.uri_from_fname(args.data.to),
+                            oldUri = vim.uri.from_fname(args.data.from),
+                            newUri = vim.uri.from_fname(args.data.to),
                         },
                     },
                 }
