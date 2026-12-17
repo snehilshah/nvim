@@ -39,6 +39,19 @@ api.nvim_create_autocmd("FileType", {
     end,
 })
 
+api.nvim_create_autocmd("FileType", {
+    group = api.nvim_create_augroup("snehilshah/neogit_wrap", { clear = true }),
+    desc = "Wrap long lines in Neogit diff views",
+    pattern = { "NeogitStatus", "NeogitCommitView", "NeogitDiffView" },
+    callback = function(args)
+        vim.schedule(function()
+            for _, win in ipairs(vim.fn.win_findbuf(args.buf)) do
+                vim.wo[win].wrap = true
+            end
+        end)
+    end,
+})
+
 api.nvim_create_autocmd("BufEnter", {
     command = [[set formatoptions-=cro]],
     desc = "Don't auto comment new line",
