@@ -33,6 +33,7 @@ return {
             path = fname,
             upward = true,
             type = "file",
+            follow = true,
         })[1]
         if match then
             on_dir(vim.fs.dirname(match))

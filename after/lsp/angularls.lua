@@ -6,6 +6,7 @@ return {
             path = fname,
             upward = true,
             type = "file",
+            follow = true,
         })[1]
         if angular_json then
             on_dir(vim.fs.dirname(angular_json))
