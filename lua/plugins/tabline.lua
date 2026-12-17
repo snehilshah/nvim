@@ -1,6 +1,6 @@
 return {
     "romgrk/barbar.nvim",
-    version = "^1.0.0", -- optional: only update when a new 1.x version is released
+    branch = "master", -- Neovim 0.13 BufModifiedSet fix (a4bef5b) not in a tagged release yet
     dependencies = {
         "nvim-mini/mini.icons",
     },
