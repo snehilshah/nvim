@@ -57,4 +57,19 @@ return {
         },
         maximum_length = 25, -- Sets the maximum buffer name length.
     },
+    -- In a codediff tab, show the diffed file instead of the buffer list. The
+    -- expression is re-evaluated on redraw, so it follows file switches;
+    -- barbar re-renders its own tabline on TabEnter when you leave.
+    config = function(_, opts)
+        require("barbar").setup(opts)
+
+        local render = require("barbar.ui.render")
+        local set_tabline = render.set_tabline
+        render.set_tabline = function(s)
+            if s and package.loaded["codediff.ui.lifecycle"] and require("codediff.api").get_session() then
+                s = "%!v:lua.require'tabpages'.codediff_tabline()"
+            end
+            return set_tabline(s)
+        end
+    end,
 }

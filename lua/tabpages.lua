@@ -38,6 +38,15 @@ function M.component()
     )
 end
 
+--- Tabline for a codediff tab: the path of the file being diffed. Commit diffs
+--- only use unlisted buffers, so barbar would show nothing but "New".
+---@return string
+function M.codediff_tabline()
+    local sess = require("codediff.api").get_session()
+    local path = sess and (sess.modified.path or sess.original.path) or ""
+    return "%#BufferCurrent#  " .. path:gsub("%%", "%%%%") .. "  %#BufferTabpageFill#"
+end
+
 function M.close_buffer()
     local label = M.current_label()
     if label == "EDITING" then
