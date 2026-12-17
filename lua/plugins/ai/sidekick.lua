@@ -1,5 +1,5 @@
 -- Copilot provides inline and next-edit suggestions through Neovim's LSP
--- support. Sidekick handles next edits and the Codex/Antigravity terminals.
+-- support. Sidekick handles next edits and the Claude/Codex/Antigravity terminals.
 local function toggle_ai_completions()
     local enabled = vim.lsp.is_enabled("copilot")
 
@@ -60,6 +60,13 @@ return {
                 require("sidekick.cli").toggle({ name = "codex", focus = true })
             end,
             desc = "Toggle codex",
+        },
+        {
+            "<leader>aa",
+            function()
+                require("sidekick.cli").toggle({ name = "claude", focus = true })
+            end,
+            desc = "Toggle claude",
         },
         {
             "<leader>ak",
