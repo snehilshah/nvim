@@ -280,6 +280,44 @@ return {
                 end,
                 desc = "[M]erge-base diff vs specific branch",
             },
+            -- codediff forces nowrap on render, layout changes and every
+            -- Win/BufEnter, all through compat.set_win_local. While the toggle
+            -- is on for a tab, that one call is patched to keep wrap on there.
+            -- Wrapped long lines push the two sides out of row alignment.
+            {
+                "<leader>dw",
+                function()
+                    local compat = require("codediff.core.compat")
+                    if not compat._snehilshah_wrap_patch then
+                        local set_win_local = compat.set_win_local
+                        compat.set_win_local = function(win, opt, val)
+                            if opt == "wrap" and val == false and vim.api.nvim_win_is_valid(win) then
+                                local tab = vim.api.nvim_win_get_tabpage(win)
+                                if vim.t[tab].codediff_wrap then
+                                    val = true
+                                end
+                            end
+                            return set_win_local(win, opt, val)
+                        end
+                        compat._snehilshah_wrap_patch = true
+                    end
+                    local lifecycle = require("codediff.ui.lifecycle")
+                    local tab = vim.api.nvim_get_current_tabpage()
+                    local original, modified = lifecycle.get_windows(tab)
+                    if not modified or not vim.api.nvim_win_is_valid(modified) then
+                        vim.notify("No codediff view in this tab", vim.log.levels.WARN)
+                        return
+                    end
+                    local on = not vim.wo[modified].wrap
+                    vim.t[tab].codediff_wrap = on
+                    for _, win in ipairs({ original, modified }) do
+                        if win and vim.api.nvim_win_is_valid(win) then
+                            vim.wo[win][0].wrap = on
+                        end
+                    end
+                end,
+                desc = "[w]rap toggle (diff panes)",
+            },
         },
     },
     {
