@@ -28,36 +28,6 @@ return {
     config = function()
         local lint = require("lint")
 
-        local golangcilint = lint.linters.golangcilint
-        golangcilint.ignore_exitcode = true
-        -- golangci-lint v2 uses new output format flags
-        golangcilint.args = {
-            "run",
-            "--output.json.path=stdout",
-            "--output.text.path=",
-            "--show-stats=false",
-            function()
-                -- Find the nearest golangci-lint config for the current file while walking upward
-                -- Supports: .golangci.yaml, .golangci.yml, .golangci.toml, .golangci.json
-                local config_patterns =
-                    { ".golangci.yaml", ".golangci.yml", ".golangci.toml", ".golangci.json" }
-                -- Bolt optimization: pass patterns table directly to vim.fs.find to avoid repeated upward traversals.
-                local config_file = vim.fs.find(config_patterns, {
-                    upward = true,
-                    path = vim.fn.expand("%:p:h"),
-                    stop = vim.env.HOME,
-                })[1]
-
-                if config_file then
-                    return "-c=" .. config_file
-                end
-                return nil
-            end,
-            function()
-                return vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":h")
-            end,
-        }
-
         lint.linters_by_ft = {
             json = { "jsonlint" },
             jsonc = { "jsonlint" },
