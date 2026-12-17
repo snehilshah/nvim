@@ -41,6 +41,26 @@ return {
         },
     },
 
+    -- sidekick tracks one window and counts it as open from any tab, so in a
+    -- codediff tab toggle hid the window in the other tab and focus jumped
+    -- there. Scope is_open to the current tab and move the window over.
+    config = function(_, opts)
+        require("sidekick").setup(opts)
+
+        local Terminal = require("sidekick.cli.terminal")
+        local is_open, open_win = Terminal.is_open, Terminal.open_win
+        function Terminal:is_open()
+            return is_open(self) and vim.api.nvim_win_get_tabpage(self.win) == vim.api.nvim_get_current_tabpage()
+        end
+        function Terminal:open_win()
+            if self:win_valid() and not self:is_open() then
+                pcall(vim.api.nvim_win_close, self.win, true)
+                self.win = nil
+            end
+            return open_win(self)
+        end
+    end,
+
     keys = {
         {
             "<M-l>",
