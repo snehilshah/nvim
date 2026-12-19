@@ -56,6 +56,9 @@ return {
             visible = { modified = { buffer_number = false } },
         },
         maximum_length = 25, -- Sets the maximum buffer name length.
+        -- dadbod's sidebar and result buffers are listed for a moment while opening.
+        exclude_ft = { "dbui", "dbout", "mongosh" },
+        exclude_name = { "dbui" },
     },
     -- In a codediff tab, show the diffed file instead of the buffer list. The
     -- expression is re-evaluated on redraw, so it follows file switches;
