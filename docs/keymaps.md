@@ -245,11 +245,17 @@ Scope any diff to a path by appending a pathspec:
 
 ## Database (vim-dadbod)
 
-| Key          | M   | Desc                       |
-| ------------ | --- | -------------------------- |
-| `<leader>Du` | n   | Toggle Database UI sidebar |
-| `<leader>Da` | n   | Add database connection    |
-| `<leader>Df` | n   | Find saved query buffer    |
+| Key          | M   | Desc                                          |
+| ------------ | --- | --------------------------------------------- |
+| `<leader>db` | n   | Toggle Database UI sidebar                    |
+| `<leader>b`  | n   | Toggle sidebar (inside query/result/sidebar)  |
+| `<leader>jq` | n   | Filter MongoDB result with jq (inside result) |
+| `<leader>jy` | n   | Copy MongoDB result JSON (inside result)      |
+| `<leader>Da` | n   | Add database connection                       |
+| `<leader>Df` | n   | Find saved query buffer                       |
+
+`:MongoFields [collection…]` resamples the field names used for completion
+(cached for a day); without arguments, for the collections in the current query.
 
 ## Trouble
 
